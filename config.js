@@ -91,6 +91,24 @@ var dataChooserConfigurationAdd = [
     service:server + '/adagucserver?dataset=OPERA-COMP-RATE&&service=WMS&request=GetCapabilities',
     layer:'OPERA_rainfall_rate'
   },{
+      title:'ECMWF Mean PSL',
+      thumbnail:server + '/adagucserver?dataset=ECMWF&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=mean_sea_level_pressure,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
+      service:server + '/adagucserver?dataset=ECMWF&',
+      layer:'mean_sea_level_pressure',
+      abs:'MEAN SEA LEVEL PRESSURE',
+  },{
+      title:'ECMWF Geopotential height',
+      thumbnail:server + '/adagucserver?dataset=ECMWF&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=geopotential_height,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
+      service:server + '/adagucserver?dataset=ECMWF&',
+      layer:'geopotential_height',
+      abs:'Geopotential Height in meters ',
+  },{
+      title:'ECMWF Temperature',
+      thumbnail:server + '/adagucserver?dataset=ECMWF&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=temperature,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
+      service:server + '/adagucserver?dataset=ECMWF&',
+      layer:'temperature',
+      abs:'Presion Level Temperature',
+  },{
     title:'CRR',
         thumbnail:server + '/adagucserver?dataset=CRR&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=CRR_crr_intensity,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE',
         service:server + '/adagucserver?dataset=CRR&',
@@ -155,11 +173,6 @@ var dataChooserConfigurationAdd = [
         thumbnail:server + '/adagucserver?dataset=CT&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=CT_ct,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE',
         service:server + '/adagucserver?dataset=EXIM-CT&',
         layer:'EXIM_CT_ct'
-  },{
-    title:'EMAS',
-    thumbnail:'http://oberon.aemet.es/adagucserver?dataset=EMAS&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=overlay,multiLayer&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
-    service:'http://oberon.aemet.es/adagucserver?dataset=EMAS&&service=WMS&request=GetCapabilities',
-    layer:'multiLayer'
   },{
     title:"<body> <table><tr><td><a href='https://www.nwcsaf.org/asii-ng_description' target='_blank' rel='noopener noreferrer'>info</a></td><td>&nbsp;&nbsp;</td><td>Liquid ICE ASII</td><td>&nbsp;&nbsp;</td><td></td></tr></table></body>",
         thumbnail:serverMTG + '/adagucserver?dataset=ASII-ICE&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ASII-ICE_asiiice_sc_mask,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE',
@@ -490,105 +503,6 @@ var dataChooserConfigurationECMWFHRES = [
       abs:'Total Acumulated Precipitation in last 6 hours',
 }
 
-];
-
-var dataChooserConfigurationNWP = [
-      {title:'Ceiling_ground_00',
-      thumbnail:server + '/adagucserver?dataset=IFS-HRES_Cloudiness&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=Ceiling_Ground_IFS_HRES_00,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
-      service:server + '/adagucserver?dataset=IFS-HRES_Cloudiness&',
-      layer:'Ceiling_Ground_IFS_HRES_00'
-},{title:'Ceiling_sea_00',
-      thumbnail:server + '/adagucserver?dataset=IFS-HRES_Cloudiness&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=Ceiling_Sea_IFS_HRES_00,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
-      service:server + '/adagucserver?dataset=IFS-HRES_Cloudiness&',
-      layer:'Ceiling_Sea_IFS_HRES_00'
-},{title:'Low_clouds_00',
-      thumbnail:server + '/adagucserver?dataset=IFS-HRES_Cloudiness&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=Low_Clouds_IFS_HRES_00,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
-      service:server + '/adagucserver?dataset=IFS-HRES_Cloudiness&',
-      layer:'Low_Clouds_IFS_HRES_00'
-},{title:'Medium_clouds_00',
-      thumbnail:server + '/adagucserver?dataset=IFS-HRES_Cloudiness&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=Medium_Clouds_IFS_HRES_00,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
-      service:server + '/adagucserver?dataset=IFS-HRES_Cloudiness&',
-      layer:'Medium_Clouds_IFS_HRES_00'
-},
-/*{title:'IR108_00',
-      thumbnail:server + '/adagucserver?dataset=IFS-HRES_Pseudoimages&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=IR108_IFS_00,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
-      service:server + '/adagucserver?dataset=IFS-HRES_Pseudoimages&',
-      layer:'IR108_IFS_00'
-},
-{title:'Enhanced_IR108_00',
-      thumbnail:server + '/adagucserver?dataset=IFS-HRES_Pseudoimages&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=Enhanced_IR108_IFS_00,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
-      service:server + '/adagucserver?dataset=IFS-HRES_Pseudoimages&',
-      layer:'Enhanced_IR108_IFS_00'
-},{title:'WV62_00',
-      thumbnail:server + '/adagucserver?dataset=IFS-HRES_Pseudoimages&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=WV62_IFS_00,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
-      service:server + '/adagucserver?dataset=IFS-HRES_Pseudoimages&',
-      layer:'WV62_IFS_00'
-},*/
-{title:'Boundary_Layer_Height_00',
-      thumbnail:server + '/adagucserver?dataset=IFS-HRES_Turbulence&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=Boundary_Layer_Height_IFS-HRES_00,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
-      service:server + '/adagucserver?dataset=IFS-HRES_Turbulence&',
-      layer:'Boundary_Layer_Height_IFS-HRES_00'
-},{title:'Surface_Turbulence_00',
-      thumbnail:server + '/adagucserver?dataset=IFS-HRES_Turbulence&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=SFC_TURB_IFS-HRES_00,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
-      service:server + '/adagucserver?dataset=IFS-HRES_Turbulence&',
-      layer:'SFC_TURB_IFS-HRES_00'
-},/*{title:'TI1_00',
-      thumbnail:server + '/adagucserver?dataset=IFS-HRES_Turbulence&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=TI1_IFS-HRES_00,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
-      service:server + '/adagucserver?dataset=IFS-HRES_Turbulence&',
-      layer:'TI1_IFS-HRES_00'
-},{title:'TI2_00',
-      thumbnail:server + '/adagucserver?dataset=IFS-HRES_Turbulence&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=TI2_IFS-HRES_00,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
-      service:server + '/adagucserver?dataset=IFS-HRES_Turbulence&',
-      layer:'TI2_IFS-HRES_00'
-},*/
-{title:'Ceiling_ground_12',
-      thumbnail:server + '/adagucserver?dataset=IFS-HRES_Cloudiness&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=Ceiling_Ground_IFS_HRES_12,overlay&WIDTH=412&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
-      service:server + '/adagucserver?dataset=IFS-HRES_Cloudiness&',
-      layer:'Ceiling_Ground_IFS_HRES_12'
-},{title:'Ceiling_sea_12',
-      thumbnail:server + '/adagucserver?dataset=IFS-HRES_Cloudiness&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=Ceiling_Sea_IFS_HRES_12,overlay&WIDTH=412&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
-      service:server + '/adagucserver?dataset=IFS-HRES_Cloudiness&',
-      layer:'Ceiling_Sea_IFS_HRES_12'
-},{title:'Low_clouds_12',
-      thumbnail:server + '/adagucserver?dataset=IFS-HRES_Cloudiness&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=Low_Clouds_IFS_HRES_12,overlay&WIDTH=412&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
-      service:server + '/adagucserver?dataset=IFS-HRES_Cloudiness&',
-      layer:'Low_Clouds_IFS_HRES_12'
-},{title:'Medium_clouds_12',
-      thumbnail:server + '/adagucserver?dataset=IFS-HRES_Cloudiness&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=Medium_Clouds_IFS_HRES_12,overlay&WIDTH=412&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
-      service:server + '/adagucserver?dataset=IFS-HRES_Cloudiness&',
-      layer:'Medium_Clouds_IFS_HRES_12'
-},
-/*{title:'IR108_12',
-      thumbnail:server + '/adagucserver?dataset=IFS-HRES_Pseudoimages&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=IR108_IFS_12,overlay&WIDTH=412&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
-      service:server + '/adagucserver?dataset=IFS-HRES_Pseudoimages&',
-      layer:'IR108_IFS_12'
-},{title:'Enhanced_IR108_12',
-      thumbnail:server + '/adagucserver?dataset=IFS-HRES_Pseudoimages&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=Enhanced_IR108_IFS_12,overlay&WIDTH=412&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
-      service:server + '/adagucserver?dataset=IFS-HRES_Pseudoimages&',
-      layer:'Enhanced_IR108_IFS_12'
-},{title:'WV62_12',
-      thumbnail:server + '/adagucserver?dataset=IFS-HRES_Pseudoimages&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=WV62_IFS_12,overlay&WIDTH=412&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
-      service:server + '/adagucserver?dataset=IFS-HRES_Pseudoimages&',
-      layer:'WV62_IFS_12'
-},*/
-{title:'Boundary_Layer_Height_12',
-      thumbnail:server + '/adagucserver?dataset=IFS-HRES_Turbulence&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=Boundary_Layer_Height_IFS-HRES_12,overlay&WIDTH=412&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
-      service:server + '/adagucserver?dataset=IFS-HRES_Turbulence&',
-      layer:'Boundary_Layer_Height_IFS-HRES_12'
-},{title:'Surface_Turbulence_12',
-      thumbnail:server + '/adagucserver?dataset=IFS-HRES_Turbulence&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=SFC_TURB_IFS-HRES_12,overlay&WIDTH=412&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
-      service:server + '/adagucserver?dataset=IFS-HRES_Turbulence&',
-      layer:'SFC_TURB_IFS-HRES_12'
-},
-/*{title:'TI1_12',
-      thumbnail:server + '/adagucserver?dataset=IFS-HRES_Turbulence&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=TI1_IFS-HRES_12,overlay&WIDTH=412&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
-      service:server + '/adagucserver?dataset=IFS-HRES_Turbulence&',
-      layer:'TI1_IFS-HRES_12'
-},{title:'TI2_12',
-      thumbnail:server + '/adagucserver?dataset=IFS-HRES_Turbulence&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=TI2_IFS-HRES_12,overlay&WIDTH=412&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
-      service:server + '/adagucserver?dataset=IFS-HRES_Turbulence&',
-      layer:'TI2_IFS-HRES_12'
-}*/
 ];
 
 var dataChooserConfigurationHARMONIE_AIB = [
@@ -3729,12 +3643,6 @@ var dataChooserConfigurationFoldersNWP = [
   thumbnail:'./img/open-file-folder.png',
   dataChooserConfiguration: dataChooserConfigurationHARMONIE_AIN
   },
-
-  {
-  title:"NWP",
-  thumbnail:'./img/open-file-folder.png',
-  dataChooserConfiguration: dataChooserConfigurationNWP
-  }
 
 ]
 //-----------------------------------CARPETA MTG ---------------------------------------------------------
