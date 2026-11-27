@@ -141,11 +141,6 @@ var dataChooserConfigurationAdd = [
         service:server + '/adagucserver?dataset=ASII-GW&',
         layer:'ASII-GW_asii_turb_wave_prob'
   },{
-    title:'IMASK',
-        thumbnail:server + '/adagucserver?dataset=IMASK&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=IMASK_imask,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE',
-        service:server + '/adagucserver?dataset=IMASK&',
-        layer:'IMASK_imask'
-  },{
     title:'WIND',
         thumbnail:server + '/adagucserver?dataset=HRW&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=Wind_pressure,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE',
         service:server + '/adagucserver?dataset=HRW&',
@@ -165,8 +160,17 @@ var dataChooserConfigurationAdd = [
     thumbnail:'http://oberon.aemet.es/adagucserver?dataset=EMAS&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=overlay,multiLayer&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE&',
     service:'http://oberon.aemet.es/adagucserver?dataset=EMAS&&service=WMS&request=GetCapabilities',
     layer:'multiLayer'
-  }
-  
+  },{
+    title:"<body> <table><tr><td><a href='https://www.nwcsaf.org/asii-ng_description' target='_blank' rel='noopener noreferrer'>info</a></td><td>&nbsp;&nbsp;</td><td>Liquid ICE ASII</td><td>&nbsp;&nbsp;</td><td></td></tr></table></body>",
+        thumbnail:serverMTG + '/adagucserver?dataset=ASII-ICE&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ASII-ICE_asiiice_sc_mask,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE',
+        service:serverMTG + '/adagucserver?dataset=ASII-ICE&',
+        layer:'ASII-ICE_asiiice_sc_mask'
+  },{
+    title:"<body> <table><tr><td><a href='https://www.nwcsaf.org/asii-ng_description' target='_blank' rel='noopener noreferrer'>info</a></td><td>&nbsp;&nbsp;</td><td>Crystals ICE ASII</td><td>&nbsp;&nbsp;</td><td></td></tr></table></body>",
+        thumbnail:serverMTG + '/adagucserver?dataset=ASII-ICE&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ASII-ICE_asiiice_haic_mask,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE',
+        service:serverMTG + '/adagucserver?dataset=ASII-ICE&',
+        layer:'ASII-ICE_asiiice_haic_mask'
+  }  
 ];
 
 var dataChooserConfigurationNWC = [];
@@ -3454,11 +3458,6 @@ var dataChooserConfigurationMSGSAF = [
         service:server + '/adagucserver?dataset=EXIM-CT&',
         layer:'EXIM_CT_ct'
   },{
-    title:"<body> <table><tr><td><a href='https://en.wikipedia.org/wiki/Flight_level' target='_blank' rel='noopener noreferrer'>info</a></td><td>&nbsp;&nbsp;</td><td>CTTH FL</td><td>&nbsp;&nbsp;</td><td></td></tr></table></body>",
-        thumbnail:server + '/adagucserver?dataset=IMASK&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=IMASK_imask_ctth_FL,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE',
-        service:server + '/adagucserver?dataset=IMASK&',
-        layer:'IMASK_imask_ctth_FL'
-  },{
     title:"<body> <table><tr><td><a href='https://www.nwcsaf.org/ctth_description' target='_blank' rel='noopener noreferrer'>info</a></td><td>&nbsp;&nbsp;</td><td>CTTH meters</td><td>&nbsp;&nbsp;</td><td></td></tr></table></body>",
         thumbnail:server + '/adagucserver?dataset=CTTH&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=CTTH_ctth_alti,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE',
         service:server + '/adagucserver?dataset=CTTH&',
@@ -3523,11 +3522,6 @@ var dataChooserConfigurationMSGSAF = [
         thumbnail:server + '/adagucserver?dataset=ASII-GW&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ASII-GW_asii_turb_wave_prob,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE',
         service:server + '/adagucserver?dataset=ASII-GW&',
         layer:'ASII-GW_asii_turb_wave_prob'
-  },{
-    title:'IMASK',
-        thumbnail:server + '/adagucserver?dataset=IMASK&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=IMASK_imask,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE',
-        service:server + '/adagucserver?dataset=IMASK&',
-        layer:'IMASK_imask'
   }
 ]
 
