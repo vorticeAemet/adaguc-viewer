@@ -169,10 +169,12 @@ var autowms_app = function (element, webmapjs) {
       html += "</span>";
 
       element.html("... working ... ");
-
+      rl=wmsServiceURL +'&service=WMS&request=GetCapabilities'
+      console.log("RL",rl)
       currentData = {};
       for (var j = 0; j < layers.length; j++) {
         //console.log("CAP",cap)
+        rl=wmsServiceURL +'&service=WMS&request=GetCapabilities">' +wmsServiceURL
         html += createLayer(layers[j], wmsServiceURL);
         currentData[layers[j].name] = layers[j];
       }
@@ -370,7 +372,17 @@ var autowms_app = function (element, webmapjs) {
   this.resize = function (w, h) {};
 };
 
-
 try {
   WMJSExtApplications["AutoWMS"] = autowms_app;
 } catch (e) {}
+
+function getDimensions(request,callback){
+  var parser = new ol.format.WMSCapabilities()
+  fetch(request).then(function(response) {
+    return response.text();
+  }).then(function(text) {
+    const result = parser.read(text);
+    var capLayers = result.Capability.Layer.Layer
+    callback(capLayers)
+    })  
+}

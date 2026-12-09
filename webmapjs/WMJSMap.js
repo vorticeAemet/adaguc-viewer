@@ -2411,6 +2411,7 @@ export default class WMJSMap {
           }
         }
       }
+      
       if (this.baseLayers) {
         for (let l = 0; l < this.baseLayers.length; l++) {
           if (this.baseLayers[l].enabled) {

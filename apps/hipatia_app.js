@@ -39,6 +39,7 @@ var hipatia_app = function (element, webmapjs) {
           datalist=data.split("\n")
 	  datalist=datalist.sort()
 	  datalist=datalist.reverse()
+	  console.log(datalist)
           for (var j=0;j<datalist.length;j++){
             if (datalist[j]!=""){  proj_list.push(datalist[j].trim())} 
           } 

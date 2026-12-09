@@ -287,6 +287,7 @@ export default class WMJSTileRenderer {
       return 0;
     });
     for (let i = 0; i < imagesToRender.length; i++) {
+      //console.log("IMAGES",imagesToRender)
       ctx.drawImage(
         imagesToRender[i].i,
         imagesToRender[i].x,
