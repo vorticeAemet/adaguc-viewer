@@ -22,7 +22,38 @@ Ext.define("webmapjsext.WMJSExt.FolderPanel", {
 
     //window.alert(dataChooserConfigurationFolder[0].dataChooserConfiguration[0].title);
     //window.alert(dataChooserConfigurationFolder[1].dataChooserConfiguration[0].title);
-     
+    /*
+    for (var j=0;j<dataChooserConfigurationFolder.length;j++){
+      for (var k=0;k<dataChooserConfigurationFolder[j].dataChooserConfiguration.length;k++){ 
+      //console.log("DATACHH",dataChooserConfigurationFolder[j].dataChooserConfiguration[k].service )
+      var ServiceURL=dataChooserConfigurationFolder[j].dataChooserConfiguration[k].service
+      var parser = new ol.format.WMSCapabilities();
+      var separador = ServiceURL.includes('?') ? '&' : '?';
+      var rl = ServiceURL + separador + 'service=WMS&request=GetCapabilities';
+      const response = await fetch(rl);
+      const text = await response.text();
+      const result = parser.read(text);
+      var capLayers = result.Capability.Layer.Layer;
+      for (var z = 0; z < capLayers.length; z++) {
+        for (var i=0;i<capLayers[z].Dimension.length;i++){
+          if (capLayers[z].Dimension[i].name=="time"){
+            var dim=capLayers[z].Dimension[i].values.split("/") 
+            var PT=dim[dim.length-1]
+            console.log("PT ",PT)
+          } 
+          if (capLayers[z].Dimension[i].name=="forecast_reference_time"){
+            var f_r_time_arr=capLayers[z].Dimension[i].values.split(",")
+            //var f_r_time=f_r_time_arr[f_r_time_arr.length-1] 
+            f_r_time=f_r_time_arr[0]
+            console.log("f_r_time",f_r_time)
+          }
+        } 
+      }
+      //var thumb=store.data.items[j].data.thumbnail+"&time"
+      //store.data.items[j].data.thumbnail=thumb
+      } 
+    } 
+    */
     Ext.apply(this, {
       title: "Selector",
       width: $(window).width() * 0.8,
@@ -55,11 +86,20 @@ Ext.define("webmapjsext.WMJSExt.FolderPanel", {
         itemSelector: "div.thumb-wrap",
         emptyText: "No images to display",
         listeners: {
-          itemclick: function (dv, node) {
+          itemclick: async function (dv, node) {
             //title: node.get("title"), 
             //thumbnail: node.get("thumbnail"),
-            //console.log(_this.dataPanelClicked);
             dataChooserConfiguration = node.get("dataChooserConfiguration");
+            for (var j=0;j<dataChooserConfiguration.length;j++){
+              var ServiceURL=dataChooserConfiguration[j].service
+              var parser = new ol.format.WMSCapabilities();
+              var separador = ServiceURL.includes('?') ? '&' : '?';
+              var rl = ServiceURL + separador + 'service=WMS&request=GetCapabilities';
+              const response = await fetch(rl);
+              const text = await response.text();
+              const result = parser.read(text);
+              //console.log("DAT",result)
+            } 
             var t = Ext.create("webmapjsext.WMJSExt.DataPanel", {
               dataPanelClicked: _this.dataPanelClicked,
               webMapJS: mainWebmapJS.webMapJS,

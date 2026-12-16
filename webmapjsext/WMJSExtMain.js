@@ -5,7 +5,7 @@ var error = function (e) {
 var debug = function (e) {
   console.log(e);
 };
-var versionInfo = "ADAGUC viewer version AEMET 1.2.7.1";
+var versionInfo = "ADAGUC viewer version AEMET 1.2.8";
 var mainWebmapJS;
 
 function decimalFormatter(input, width) {
@@ -980,7 +980,7 @@ Ext.onReady(function () {
                             iconCls: "button_adddata32",
                             ind: j,
                             handler: function () {
-                              //window.alert(this.ind);
+                              //window.alert(dataChooser[this.ind]);
                               dataChooserConfiguration = dataChooser[this.ind].dataChooserConfiguration;
                               //dataChooserConfiguration = dataChooserConfigurationNWP;
                               var t = Ext.create("webmapjsext.WMJSExt.DataPanel", {
@@ -1005,6 +1005,7 @@ Ext.onReady(function () {
                               ind: j,
                               handler: function () {
                                 dataChooserConfigurationFolder = folderChooser[this.ind].dataChooserConfigurationFolder;
+                                //window.alert("ME PULSARON");
                                 var t = Ext.create("webmapjsext.WMJSExt.FolderPanel", {
                                   dataPanelClicked: dataPanelClicked,
                                   webMapJS: mainWebmapJS.webMapJS,
@@ -1053,7 +1054,7 @@ Ext.onReady(function () {
     },
   });
 
-  //console.log(viewport);
+  //console.log(viewportwestpanel);
 
   //   var viewportwestpanelwindow = Ext.create('Ext.window.Window',{
   //         //title:'Adaguc viewer',

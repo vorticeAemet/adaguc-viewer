@@ -62,7 +62,59 @@ var autowms_app = function (element, webmapjs) {
   };
 
   var createLayer = function (data, wmsServiceURL) {
-    console.log("WMS",wmsServiceURL)
+    //console.log("WMS",wmsServiceURL)
+    // if(data.name == "baselayer" || data.name == "overlay")return ""; 
+    var previewURL =
+      wmsServiceURL +
+      "&service=WMS&request=getmap&format=image/png&layers=" +
+      data.Name +
+      "&width=400&CRS=EPSG:4326&STYLES=&EXCEPTIONS=INIMAGE&showlegend=true&" +
+      //"&width=400&CRS=EPSG:4326&STYLES=&EXCEPTIONS=INIMAGE&showlegend=true&dim_reference_time=*&" +
+      Math.random();
+      var PT=""
+      var f_r_time=""
+      const dimensions=data.Dimension
+      for (var j=0;j<dimensions.length;j++){
+        if (dimensions[j].name=="time"){
+          var dim=dimensions[j].values.split("/")
+          PT=dim[dim.length-1]
+        } 
+        if (dimensions[j].name=="forecast_reference_time"){
+          var f_r_time_arr=dimensions[j].values.split(",")
+          //var f_r_time=f_r_time_arr[f_r_time_arr.length-1] 
+          f_r_time=f_r_time_arr[0]
+          //console.log(capname,"f_r_time",f_r_time)
+          break
+        }
+      } 
+      var time_6=avanzarSeisHoras(f_r_time,PT)
+      previewURL =
+        wmsServiceURL +
+        "&service=WMS&request=getmap&format=image/png&layers=" +
+        data.Name +
+        //"&width=400&CRS=EPSG:4326&STYLES=&EXCEPTIONS=INIMAGE&showlegend=true&" +
+        //"&width=400&CRS=EPSG:4326&STYLES=&EXCEPTIONS=INIMAGE&showlegend=true&time=" + f_r_time 
+        "&width=400&CRS=EPSG:4326&STYLES=&EXCEPTIONS=INIMAGE&showlegend=true&time=" + time_6.fechaFinal
+        +"&dim_forecast_reference_time="+f_r_time+"&"
+        +Math.random();
+  
+    var html =
+      "<span class='autowms_app_layeritem' title='Click to add to viewer' name='" +
+      data.Name +
+      "'><span class='autowms_app_layeritem_text'>Layer " +
+      data.Title +
+      " - (" +
+      data.Name +
+      ")</span>";
+    html +=
+      "<span class='autowms_app_layeritem_image'><img src=\"" +
+      previewURL +
+      '" /></span>';
+    html += "</span>";
+    return html;
+  };
+
+  var createLayer_dir = function (data, wmsServiceURL) {
     // if(data.name == "baselayer" || data.name == "overlay")return "";
     var previewURL =
       wmsServiceURL +
@@ -117,12 +169,12 @@ var autowms_app = function (element, webmapjs) {
     makeFileListRequest("");
   };
 
-  var makeGetCapabilitiesRequest = function (data, path) {
+  var makeGetCapabilitiesRequest = async function (data, path) {
     element.html("... working ... ");
     var wmsServiceURL = path; //data.adagucserver+"source="+URLEncode(path) + "&";
 
     var service = WMJSGetServiceFromStore(wmsServiceURL, xml2jsonrequestURL);
-    var getcapabilitiesdone = function (layers) {
+    var getcapabilitiesdone = async function (layers) {
       // prevPath.push(path);
       var html = "";
 
@@ -168,25 +220,39 @@ var autowms_app = function (element, webmapjs) {
 
       html += "</span>";
 
-      element.html("... working ... ");
-      rl=wmsServiceURL +'&service=WMS&request=GetCapabilities'
-      console.log("RL",rl)
-      currentData = {};
-      for (var j = 0; j < layers.length; j++) {
-        //console.log("CAP",cap)
-        rl=wmsServiceURL +'&service=WMS&request=GetCapabilities">' +wmsServiceURL
-        html += createLayer(layers[j], wmsServiceURL);
-        currentData[layers[j].name] = layers[j];
-      }
-      
+      element.html("... working ... "); 
+      var parser = new ol.format.WMSCapabilities();
+      var separador = wmsServiceURL.includes('?') ? '&' : '?';
+      var rl = wmsServiceURL + separador + 'service=WMS&request=GetCapabilities';
+      const response = await fetch(rl);
+      const text = await response.text();
+      const result = parser.read(text);
+      var capLayers = result.Capability.Layer.Layer
+      currentData = {}; 
+      if (wmsServiceURL.includes("?source=files")) {
+        for (var j = 0; j < layers.length; j++) {
+          html += createLayer_dir(layers[j], wmsServiceURL);
+          currentData[layers[j].name] = layers[j];
+        } 
+      } else { 
+        //for (var j = 0; j < layers.length; j++) {
+        for (var j = 0; j < capLayers.length; j++) {
+          //html += createLayer(layers[j], wmsServiceURL);
+          html += createLayer(capLayers[j], wmsServiceURL);
+          //currentData[layers[j].name] = layers[j];
+          currentData[capLayers[j].Name] = capLayers[j];
+        }
+      } 
       element.html(html);
       $(".autowms_app_layeritem")
         .attr("onclick", "")
         .click(function (t) {
-          var layerObj = currentData[$(this).attr("name")];
+          //var layerObj = currentData[$(this).attr("name")];
+          var layerObj = currentData[$(this).attr("Name")];
           //console.log(layerObj)
           window.location.hash =
-            "addlayer('" + wmsServiceURL + "','" + layerObj.name + "')";
+            //"addlayer('" + wmsServiceURL + "','" + layerObj.name + "')";
+            "addlayer('" + wmsServiceURL + "','" + layerObj.Name + "')";
         });
       $(".autowms_app_fileitem_return")
         .attr("onclick", "")
@@ -370,19 +436,35 @@ var autowms_app = function (element, webmapjs) {
     enabled = false;
   };
   this.resize = function (w, h) {};
+
+  function avanzarSeisHoras(isoDate, ptIntervalo) {
+    // 1. Extraemos el número de horas (1, 3 o 6)
+    var horasPorPaso = parseInt(ptIntervalo.replace(/\D/g, ''), 10);
+    
+    // 2. Calculamos cuántos pasos necesitamos para llegar a 6 horas
+    var totalPasos = 6 / horasPorPaso; 
+    
+    var fechaBase = new Date(isoDate).getTime();
+    var msPorPaso = horasPorPaso * 3600 * 1000;
+    
+    var pasos = [];
+  
+    for (let i = 1; i <= totalPasos; i++) {
+      var siguienteFecha = new Date(fechaBase + (msPorPaso * i)).toISOString();
+      pasos.push(siguienteFecha);
+    }
+  
+    return {
+      pasosIntermedios: pasos, // Array con cada salto dado
+      fechaFinal: pasos[pasos.length - 1] // Siempre será +6 horas
+    };
+  }
+  
 };
+
 
 try {
   WMJSExtApplications["AutoWMS"] = autowms_app;
 } catch (e) {}
 
-function getDimensions(request,callback){
-  var parser = new ol.format.WMSCapabilities()
-  fetch(request).then(function(response) {
-    return response.text();
-  }).then(function(text) {
-    const result = parser.read(text);
-    var capLayers = result.Capability.Layer.Layer
-    callback(capLayers)
-    })  
-}
+

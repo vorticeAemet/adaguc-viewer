@@ -46,3 +46,4 @@ AEMET 1.2.1.1
 09-04-2026: AEMET 1.2.6.0: pluciag: Se modifica la herramnienta hipatia (hipatia_app.js) para que ordene alfabeticamente (inverso) los proyectos y el enlace se abra en otra pestaña
 12-05-2026: AEMET 1.2.7.0: pluciag: Se modifica el buscador de nombres por la api segura secure.geonames.org
 30-09-2026: AEMET 1.2.7.1: pluciag: Se cambia el config.js para los nuevos radares
+16-12-2026: AEMET 1.2.8: pluciag: Se arregla un problema al ver las capas en la herramienta autowms_app. En las capas con f_r_time añade dimensiones.

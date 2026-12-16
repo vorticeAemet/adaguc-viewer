@@ -3508,8 +3508,8 @@ var dataChooserConfigurationMTGSAF = [
         layer:'PC_pc'
   },{
     title:"<body> <table><tr><td><a href='https://www.nwcsaf.org/pc-ph_description' target='_blank' rel='noopener noreferrer'>info</a></td><td>&nbsp;&nbsp;</td><td>PCPh</td><td>&nbsp;&nbsp;</td><td></td></tr></table></body>",
-        thumbnail:serverMTG + '/adagucserver?dataset=PCPh&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=PC-Ph_pcph,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE',
-        service:serverMTG + '/adagucserver?dataset=PC-Ph&',
+        thumbnail:serverMTG + '/adagucserver?dataset=PCPh&SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=PCPh_pcph,overlay&WIDTH=400&HEIGHT=350&CRS=EPSG:4326&BBOX=25,-20,46,10&FORMAT=image/png&TRANSPARENT=TRUE',
+        service:serverMTG + '/adagucserver?dataset=PCPh&',
         layer:'PC-Ph_pcph'
   },{
     title:"<body> <table><tr><td><a href='https://www.nwcsaf.org/rdt_description' target='_blank' rel='noopener noreferrer'>info</a></td><td>&nbsp;&nbsp;</td><td>RDT-CW</td><td>&nbsp;&nbsp;</td><td></td></tr></table></body>",

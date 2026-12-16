@@ -24,7 +24,6 @@ Ext.define("webmapjsext.WMJSExt.DataPanel", {
       model: "DataSelectorModel",
       data: dataChooserConfiguration,
     });
-
     var showAddCustomWMSWindow = function (dataPanelClicked, webMapJS) {
       var customWMSWindow;
       var submitCustomWMSURL = function (webMapJS) {
@@ -34,7 +33,6 @@ Ext.define("webmapjsext.WMJSExt.DataPanel", {
           .getValue();
 
         value = WMJScheckURL(value);
-
         if (value.length < 5) {
           alert("Invalid url given.");
           return;
@@ -201,6 +199,7 @@ Ext.define("webmapjsext.WMJSExt.DataPanel", {
           '<tpl for=".">',
           '<div class="thumb-wrap" id="{title}">',
           '<div class="thumb"><img src="{thumbnail}" title="{abs}"></div>',
+          //'<div class="thumb"><img src="./logo_AEMET.png" title="{abs}"></div>',
           '<span class="x-editable">{title}</span></div>',
           "</tpl>",
           '<div class="x-clear"></div>',
