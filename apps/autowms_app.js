@@ -247,12 +247,17 @@ var autowms_app = function (element, webmapjs) {
       $(".autowms_app_layeritem")
         .attr("onclick", "")
         .click(function (t) {
-          //var layerObj = currentData[$(this).attr("name")];
-          var layerObj = currentData[$(this).attr("Name")];
+          if (wmsServiceURL.includes("?source=files")) {
+              var layerObj = currentData[$(this).attr("name")];
+              window.location.hash =
+              "addlayer('" + wmsServiceURL + "','" + layerObj.name + "')";
+          } else {  
+              var layerObj = currentData[$(this).attr("Name")];
+              window.location.hash =
+              "addlayer('" + wmsServiceURL + "','" + layerObj.Name + "')";
+          } 
           //console.log(layerObj)
-          window.location.hash =
-            //"addlayer('" + wmsServiceURL + "','" + layerObj.name + "')";
-            "addlayer('" + wmsServiceURL + "','" + layerObj.Name + "')";
+          
         });
       $(".autowms_app_fileitem_return")
         .attr("onclick", "")
