@@ -4,11 +4,32 @@ Ext.define("webmapjsext.WMJSExt.DataPanel", {
   initComponent: function () {
     var _this = this;
     var parentDataPanelClicked = this.dataPanelClicked;
+
+    // Inyectamos el CSS del spinner una sola vez
+    if (!Ext.get("wms-thumb-spinner-css")) {
+      Ext.util.CSS.createStyleSheet(
+        ".thumb { position: relative; min-height: 120px; background-color: #f4f6f8; display: flex; align-items: center; justify-content: center; }" +
+        ".thumb.loading::after { content: ''; position: absolute; top: 50%; left: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border: 3px solid #d0d7de; border-top-color: #0055a5; border-radius: 50%; animation: wms-thumb-spin 0.8s linear infinite; }" +
+        "@keyframes wms-thumb-spin { to { transform: rotate(360deg); } }",
+        "wms-thumb-spinner-css"
+      );
+    }
+
+    // SVG de enlace roto para fallback en caso de error 500 al cargar la imagen GetMap
+    var brokenLinkSvg = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      '<svg xmlns="http://w3.org" width="120" height="100" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
+      '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>' +
+      '<line x1="3" y1="3" x2="21" y2="21"/>' +
+      '<circle cx="8.5" cy="8.5" r="1.5"/>' +
+      '<polyline points="21 15 16 10 5 21"/>' +
+      '</svg>'
+    );
+
     DataSelectorModel = Ext.define("DataSelectorModel", {
       extend: "Ext.data.Model",
       fields: [
         { name: "title" },
-        { name: "abs"},
+        { name: "abs" },
         { name: "thumbnail" },
         { name: "service" },
         { name: "layer" },
@@ -20,10 +41,12 @@ Ext.define("webmapjsext.WMJSExt.DataPanel", {
         { name: "opacity" },
       ],
     });
+
     var store = Ext.create("Ext.data.Store", {
       model: "DataSelectorModel",
       data: dataChooserConfiguration,
     });
+
     var showAddCustomWMSWindow = function (dataPanelClicked, webMapJS) {
       var customWMSWindow;
       var submitCustomWMSURL = function (webMapJS) {
@@ -65,28 +88,14 @@ Ext.define("webmapjsext.WMJSExt.DataPanel", {
           service: value,
           ready: readyFunction,
         });
-        //     createNewLayerPanel(webMapJS, {service:value,zoomtolayer:false,notifyadded:false,ready:function(layerPanel){
-        //       if(layerPanel.WMJSLayer.hasError){
-        //         layerPanel.close();
-        //         var t = new WMJSTimer();
-        //         t.init(10, function(){Ext.Msg.alert('Unable to connect to WMS service','Cannot connect to WMS service.<br/><br/>'+layerPanel.WMJSLayer.lastError);});
-        //
-        //       }
-        //       else{
-        //         customWMSWindow.hide();
-        //       }
-        //     }
-        //     });
-        //createNewServicePanel({service:value});
       };
+
       var myTextarea = Ext.create("Ext.form.field.Text", {
-        //value:'https://geoservices.knmi.nl/cgi-bin/RADNL_OPER_R___25PCPRR_L3.cgi?',
         itemId: "customwmsurltextarea",
         emptyText: I18n.enter_wms_version_url.text,
         height: 25,
         margin: 10,
         stateful: true,
-
         listeners: {
           specialkey: function (f, e) {
             if (e.getKey() == e.ENTER) {
@@ -98,22 +107,11 @@ Ext.define("webmapjsext.WMJSExt.DataPanel", {
             if (values) {
               console.log(values);
               myTextarea.setValue(values);
-              //               Ext.Object.each(values, function(key, value) {
-              //                   form.count += 1;
-              //                   form.add({
-              //                       xtype: 'textfield',
-              //                       name: 'field' + form.count,
-              //                       fieldLabel: 'field ' + form.count,
-              //                       value: value
-              //                   });
-              //               });
             }
           },
         },
       });
 
-      //this.mon(myTextarea, 'keyup', this.onMyTextareaKeyup, this, {buffer: 1000});
-      //if(!isDefined(customWMSWindow)){
       customWMSWindow = Ext.create("Ext.window.Window", {
         title: I18n.add_custom_service.text,
         width: 620,
@@ -127,7 +125,7 @@ Ext.define("webmapjsext.WMJSExt.DataPanel", {
             xtype: "panel",
             region: "north",
             layout: "fit",
-            border: false, //title:'WMS service address:',
+            border: false,
             itemId: "AddCustomWMSPanel",
             items: [myTextarea],
           },
@@ -135,7 +133,7 @@ Ext.define("webmapjsext.WMJSExt.DataPanel", {
             xtype: "label",
             margin: 10,
             html:
-              "Add your own WMS version 1.1.1 server address in the box above. For example:<br> https://geoservices.knmi.nl/cgi-bin/RADNL_OPER_R___25PCPRR_L3.cgi? ",
+              "Add your own WMS version 1.1.1 server address in the box above. For example:<br> https://knmi.nl? ",
             region: "center",
           },
         ],
@@ -148,7 +146,6 @@ Ext.define("webmapjsext.WMJSExt.DataPanel", {
           },
         ],
       });
-      //}
       customWMSWindow.show();
     };
 
@@ -173,7 +170,7 @@ Ext.define("webmapjsext.WMJSExt.DataPanel", {
             var t = Ext.create("webmapjsext.WMJSExt.FolderPanel", {
               dataPanelClicked: parentDataPanelClicked,
               webMapJS: mainWebmapJS.webMapJS,
-              });                           
+            });
             t.show();
           },
         },
@@ -197,11 +194,16 @@ Ext.define("webmapjsext.WMJSExt.DataPanel", {
         store: store,
         tpl: [
           '<tpl for=".">',
-          '<div class="thumb-wrap" id="{title}">',
-          '<div class="thumb"><img src="{thumbnail}" title="{abs}"></div>',
-          //'<div class="thumb"><img src="./logo_AEMET.png" title="{abs}"></div>',
-          '<span class="x-editable">{title}</span></div>',
-          "</tpl>",
+            '<div class="thumb-wrap" id="{title}">',
+              '<div class="thumb loading">',
+                '<img src="{thumbnail}" title="{abs}" ',
+                     'onload="this.parentNode.classList.remove(\'loading\'); this.style.opacity=1;" ',
+                     'onerror="this.onerror=null; this.parentNode.classList.remove(\'loading\'); this.src=\'' + brokenLinkSvg + '\'; this.style.opacity=1;" ',
+                     'style="opacity: 0; transition: opacity 0.3s ease-in-out;">',
+              '</div>',
+              '<span class="x-editable">{title}</span>',
+            '</div>',
+          '</tpl>',
           '<div class="x-clear"></div>',
         ],
         trackOver: true,
@@ -228,9 +230,11 @@ Ext.define("webmapjsext.WMJSExt.DataPanel", {
         },
       }),
     });
+
     webmapjsext.WMJSExt.DataPanel.superclass.initComponent.apply(
       this,
       arguments
     );
   },
 });
+
