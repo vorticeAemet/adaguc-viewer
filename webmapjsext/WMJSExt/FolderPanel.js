@@ -186,6 +186,12 @@ Ext.define("webmapjsext.WMJSExt.FolderPanel", {
                   const promesas = dataChooserConfiguration.map(async (item) => {
                       try {
                           const serviceURL = item.service;
+                          var items=(item.thumbnail.split("&"))
+                          for (var j=0;j<items.lenght;j++){
+                            if (items[j].include("BBOX")){
+                              console.log(items[j])
+                            } 
+                          } 
                           const separador = serviceURL.includes('?') ? '&' : '?';
                           const capabilities = await obtenerCapabilities(serviceURL);
       
