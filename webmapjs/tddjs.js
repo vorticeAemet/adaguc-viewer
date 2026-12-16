@@ -81,17 +81,16 @@ class tddjs {
       let myLayers=[]; 
       //let myLayer=null;
       for (let j = 0; j < webmapjs.layers.length; j++) {
-        let myLayer = webmapjs.layers[webmapjs.layers.length - j - 1];
+        //let myLayer = webmapjs.layers[webmapjs.layers.length - j - 1];
         
         let servtxt=webmapjs.layers[webmapjs.layers.length - j - 1].service;
         let layername=webmapjs.layers[webmapjs.layers.length - j - 1].name
-        if(servtxt.includes("TEMP") || servtxt.includes("KRR") || servtxt.includes("KRF") || servtxt.includes("ASV_FCT")|| layername == "sond_station" ){
+        if(servtxt.includes("TEMP") || servtxt.includes("KRR") || servtxt.includes("KRF") || servtxt.includes("ASV_FCT") || servtxt.includes("sSHAIIRSXXX") || servtxt.includes("sSHAIIRSFEX") || servtxt.includes("sSHAIXXXFEX") || layername == "sond_station" ){
           myLayers.push(webmapjs.layers[webmapjs.layers.length - j - 1])
           //myLayer = webmapjs.layers[webmapjs.layers.length - j - 1];
         } else if (servtxt.includes("ECMWF") || servtxt.includes("HARMONIE") ) {
           myLayers.push(webmapjs.layers[webmapjs.layers.length - j - 1])
         } else if (layername.includes("sond_station") ){
-	  console.log("ENTRO POR SOND_STATION")
           myLayers.push(webmapjs.layers[webmapjs.layers.length - j - 1])
         } 
       } 
@@ -104,7 +103,8 @@ class tddjs {
       for (let i in myLayers){
         console.log(i,myLayers.length)
         if (myLayers[i].service.includes("HARMONIE") ||  myLayers[i].service.includes("ECMWF") || myLayers[i].service.includes("TEMP") || 
-           myLayers[i].service.includes("KRR") || myLayers[i].service.includes("KRF") || myLayers[i].service.includes("ASV_FCT") || myLayers[i].name.includes("sond_station") ) {
+           myLayers[i].service.includes("KRR") || myLayers[i].service.includes("KRF") || myLayers[i].service.includes("ASV_FCT") || myLayers[i].service.includes("sSHAIIRSXXX") || myLayers[i].service.includes("sSHAIIRSFEX") || myLayers[i].service.includes("sSHAIXXXFEX") 
+  || myLayers[i].name.includes("sond_station") ) {
           console.log("MYLAYER_TEXT",myLayers[i].name )
           let myLayer=myLayers[i]; 
           //console.log("LAYER",myLayer)    
@@ -159,7 +159,7 @@ class tddjs {
     var init = function () {
       //console.log("ALTO",element)
       element.html('<div id="load"></div><div id="info"></div><div id="table"></div>');
-      $("#info").html("Click on the map to load a profile.<br/> A Sounding,ECMWF Model or IASI-KRR/F layer loaded is necessary");
+      $("#info").html("Click on the map to load a profile.<br/> A Sounding,ECMWF Model,IASI-KRR/F or sSHAI IRS layer loaded is necessary");
       //console.log('init sondeo');
       
       document.getElementById("info").addEventListener("click", function(ev) {
@@ -184,7 +184,7 @@ class tddjs {
              warr.splice(i,1)
              element.remove();
              if (warr.length==0){
-              $("#info").html("Click on the map to load a profile.<br/> A Sounding,ECMWF Model or IASI-KRR/F layer loaded is necessary");
+              $("#info").html("Click on the map to load a profile.<br/> A Sounding,ECMWF Model,IASI-KRR/F or sSHAI IRS layer loaded is necessary");
            } 
             } 
           } 
@@ -295,7 +295,6 @@ function MakeHTTPRequest_s(fname, callbackfunction,useredirect, requestProxy) {
 };
 
 function getJSONdata(layer, webmapjs, x, y, format = "text/html", callback) {
-  console.log("LAYER",layer)
   let serv=layer.service.split("=")[1]
   serv=serv.replace("&","")  
 
@@ -319,7 +318,7 @@ function getJSONdata(layer, webmapjs, x, y, format = "text/html", callback) {
     request += "&QUERY_LAYERS=" +'p,z,t,td,windSpd,windDir,eVSS' + "&INFO_FORMAT=" + "application/json";
     rm += "&QUERY_LAYERS=" +'station_name,ps,alt,station_cname' +"&INFO_FORMAT=" + "application/json";
   } 
-  if (serv.includes("KRR") || serv.includes("KRF") || serv.includes("ASV_FCT")){
+  if (serv.includes("KRR") || serv.includes("KRF") || serv.includes("ASV_FCT") || serv.includes("sSHAIIRSXXX") || serv.includes("sSHAIIRSFEX") || serv.includes("sSHAIXXXFEX") ){
     request += "&QUERY_LAYERS=" +'air_temperature,dew_point_temperature' + "&INFO_FORMAT=" + "application/json";
     rm += "&QUERY_LAYERS=" +'surface_air_pressure,surface_air_temperature,surface_dew_point_temperature' +"&INFO_FORMAT=" + "application/json";
   } 
@@ -376,7 +375,7 @@ function getJSONdata(layer, webmapjs, x, y, format = "text/html", callback) {
             callback(null)
           }     
         } )
-      } else if (rm.includes("KRR") || rm.includes("KRF") || rm.includes("ASV_FCT") ){
+      } else if (rm.includes("KRR") || rm.includes("KRF") || rm.includes("ASV_FCT") || rm.includes("sSHAIIRSXXX") || rm.includes("sSHAIIRSFEX") || rm.includes("sSHAIXXXFEX") ){
         getData_IASI(rl,meta,request,function(dat) {
           if (dat!=null){ 
             let tJson={"meta":meta,"data":dat}; 
@@ -624,10 +623,13 @@ function getMeta(rm,callback){
           let station
           let station_c
           let model="OBSERVACION"
-          if (rm.includes("KRR") || rm.includes("KRF") || rm.includes("ASV_FCT") ) {hour=date[1].substring(0,5);station_c="";model="SAT-PROFILE"} 
+          if (rm.includes("KRR") || rm.includes("KRF") || rm.includes("ASV_FCT") || rm.includes("sSHAIIRSXXX") || rm.includes("sSHAIIRSFEX") || rm.includes("sSHAIXXXFEX")  ) {hour=date[1].substring(0,5);station_c="";model="SAT-PROFILE"} 
           if (rm.includes("KRR")){station="sSHAI IASI-KRR";}
           if (rm.includes("KRF")){station="sSHAI IASI-KRF";}
-          if (rm.includes("ASV_FCT")){station="ECMWF forecast"} 
+          if (rm.includes("ASV_FCT")){station="ECMWF forecast";}
+          if (rm.includes("sSHAIIRSXXX")){station="sSHAIIRSXXX";}
+          if (rm.includes("sSHAIIRSFEX")){station="sSHAIIRSFEX";}
+          if (rm.includes("sSHAIXXXFEX")){station="sSHAIXXXFEX";} 
           if (rm.includes("ECMWF")) {station="ECMWF";station_c="";model="MODEL";}
           if (rm.includes("HARMONIE")) {station="HARMONIE";station_c="";model="MODEL";}
           //console.log(day,date[1].substring(0,5) )
