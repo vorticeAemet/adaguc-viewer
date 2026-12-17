@@ -185,38 +185,60 @@ Ext.define("webmapjsext.WMJSExt.FolderPanel", {
               try {
                   const promesas = dataChooserConfiguration.map(async (item) => {
                       try {
-                          const serviceURL = item.service;
-                          var items=(item.thumbnail.split("&"))
-                          for (var j=0;j<items.lenght;j++){
-                            if (items[j].include("BBOX")){
-                              console.log(items[j])
-                            } 
-                          } 
-                          const separador = serviceURL.includes('?') ? '&' : '?';
-                          const capabilities = await obtenerCapabilities(serviceURL);
-      
-                          const rootLayer = capabilities.Capability.Layer;
-                          const capa = buscarCapa(rootLayer, item.layer);
-      
-                          if (capa) {
-                              const queryParts = [
-                                  'SERVICE=WMS',
-                                  'VERSION=1.3.0',
-                                  'REQUEST=GetMap',
-                                  `LAYERS=${item.layer},overlay`,
-                                  'WIDTH=400',
-                                  'HEIGHT=350',
-                                  'CRS=EPSG:4326',
-                                  'BBOX=25,-20,46,10',
-                                  'FORMAT=image/png',
-                                  'TRANSPARENT=TRUE'
-                              ];
-      
-                              if (item.style) {
-                                  queryParts.push(`STYLES=${item.style}`);
+                          if (item.thumbnail.includes("SERVICE=WMS")){
+                            const serviceURL = item.service;                           
+                            var items=(item.thumbnail.split("&"))
+                            var BBOX='BBOX=25,-20,46,10'
+                            var WIDTH='WIDTH=400'
+                            var HEIGHT='HEIGHT=350'
+                            var LAYERS='LAYERS=overlay'
+                            var VERSION='VERSION=1.3.0'
+                            var CRS='CRS=EPSG:4326'
+                            for (var j=0;j<items.length;j++){
+                              if (items[j].includes("WIDTH")){
+                                WIDTH=items[j]
                               }
+                              if (items[j].includes("HEIGHT")){
+                                HEIGHT=items[j]
+                              }
+                              if (items[j].includes("LAYERS")){
+                                LAYERS=items[j]
+                              }
+                              if (items[j].includes("CRS=") || items[j].includes("SRS=") ){
+                                CRS=items[j]
+                              }
+                              if (items[j].includes("VERSION")){
+                                VERSION=items[j]
+                              }
+                              if (items[j].includes("BBOX")){
+                                BBOX=items[j]
+                              } 
+                            } 
+                            const separador = serviceURL.includes('?') ? '&' : '?';
+                            const capabilities = await obtenerCapabilities(serviceURL);
       
-                              if (capa.Dimension && Array.isArray(capa.Dimension)) {
+                            const rootLayer = capabilities.Capability.Layer;
+                            const capa = buscarCapa(rootLayer, item.layer);
+      
+                            if (capa) {
+                                const queryParts = [
+                                    'SERVICE=WMS',
+                                    `${VERSION}`,
+                                    'REQUEST=GetMap',
+                                    `${LAYERS}`,
+                                    `${WIDTH}`,
+                                    `${HEIGHT}`,
+                                    `${CRS}`,
+                                    `${BBOX}`,
+                                    'FORMAT=image/png',
+                                    'TRANSPARENT=TRUE'
+                                ];
+      
+                                if (item.style) {
+                                  queryParts.push(`STYLES=${item.style}`);
+                                }
+      
+                                if (capa.Dimension && Array.isArray(capa.Dimension)) {
                                   const dimRefTime = capa.Dimension.find(
                                       (d) => d.name && d.name.toLowerCase() === 'forecast_reference_time'
                                   );
@@ -235,12 +257,13 @@ Ext.define("webmapjsext.WMJSExt.FolderPanel", {
                                           queryParts.push(`TIME=${valTime}`);
                                       }
                                   }
-                              }
+                                }
       
-                              item.thumbnail = serviceURL + separador + queryParts.join('&') + '&';
-                          } else {
-                              item.thumbnail = iconoEnlaceRoto;
-                          }
+                                item.thumbnail = serviceURL + separador + queryParts.join('&') + '&';
+                            } else {
+                                item.thumbnail = iconoEnlaceRoto;
+                            }
+                          } 
                       } catch (errorCapa) {
                           console.warn(`Error en el servicio para la capa "${item.layer}":`, errorCapa);
                           item.thumbnail = iconoEnlaceRoto;
